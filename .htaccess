@@ -1,0 +1,14 @@
+# Allow Shoper iframe embedding
+Header always unset X-Frame-Options
+Header always set Content-Security-Policy "frame-ancestors https://*.shoparena.pl https://*.shoper.pl https://booster-engine.pl"
+
+# Disable LiteSpeed Cache for dynamic PHP dashboard
+<IfModule LiteSpeed>
+  CacheLookup off
+</IfModule>
+
+<FilesMatch "\.php$">
+  Header set Cache-Control "no-cache, no-store, must-revalidate"
+  Header set Pragma "no-cache"
+  Header set Expires "0"
+</FilesMatch>
